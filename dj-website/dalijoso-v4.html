@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Dali Joso Infotech | CCTV & IT Services Bangalore</title>
+<meta name="description" content="Professional CCTV installation, computer repair, networking & IT services in Nelamangala, Bangalore. Call +91 81057 51994.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════════
+   DALI JOSO INFOTECH — v4 DESIGN SYSTEM
+   Theme: Frosted Glass + Deep Violet + Carbon
+   Aesthetic: Premium Tech Agency 2026–2027
+═══════════════════════════════════════════════ */
+:root {
+  /* Core palette */
+  --v1: #4f1dac;
+  --v2: #6d28d9;
+  --v3: #7c3aed;
+  --v4: #8b5cf6;
+  --v5: #a78bfa;
+  --v6: #c4b5fd;
+  --vlt: #ede9fe;
+  --vxl: #f5f3ff;
+
+  --carbon: #0a0812;
+  --carbon2: #110e1c;
+  --carbon3: #1a1529;
+  --carbon4: #231e35;
+  --carbon5: #2e2845;
+
+  --white: #ffffff;
+  --offwhite: #fafaf9;
+  --slate1: #f1f0fb;
+  --slate2: #e2e0f0;
+  --slate3: #94a3b8;
+  --slate4: #64748b;
+  --slate5: #475569;
+
+  --green: #10b981;
+  --green2: #d1fae5;
+  --amber: #f59e0b;
+  --amber2: #fef3c7;
+  --rose: #f43f5e;
+
+  /* Gradients */
+  --g-violet: linear-gradient(135deg, var(--v2), var(--v4));
+  --g-dark: linear-gradient(135deg, var(--carbon2), var(--carbon3));
+  --g-hero: linear-gradient(135deg, rgba(10,8,18,.95) 0%, rgba(26,21,41,.88) 50%, rgba(10,8,18,.8) 100%);
+
+  /* Shadows */
+  --s1: 0 1px 4px rgba(79,29,172,.08);
+  --s2: 0 4px 16px rgba(79,29,172,.12);
+  --s3: 0 8px 32px rgba(79,29,172,.18);
+  --s4: 0 16px 48px rgba(79,29,172,.22);
+  --s5: 0 32px 80px rgba(79,29,172,.28);
+  --s-card: 0 2px 8px rgba(0,0,0,.08), 0 8px 32px rgba(79,29,172,.1);
+  --s-card-h: 0 8px 24px rgba(0,0,0,.12), 0 24px 64px rgba(79,29,172,.22);
+
+  /* Glass */
+  --glass: rgba(255,255,255,.06);
+  --glass2: rgba(255,255,255,.1);
+  --glass3: rgba(255,255,255,.15);
+  --glass-border: rgba(255,255,255,.12);
+  --glass-border2: rgba(255,255,255,.2);
+
+  /* Type */
+  --font: 'Outfit', 'Space Grotesk', sans-serif;
+  --font2: 'Space Grotesk', sans-serif;
+
+  /* Radius */
+  --r1: 8px; --r2: 14px; --r3: 20px;
+  --r4: 28px; --r5: 40px;
+}
+
+/* ── RESET & BASE ── */
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; }
+body {
+  font-family:var(--font);
+  background:var(--offwhite);
+  color:var(--carbon3);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+img,video { max-width:100%; display:block; }
+a { text-decoration:none; color:inherit; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:var(--slate1); }
+::-webkit-scrollbar-thumb { background:var(--v3); border-radius:2px; }
+
+/* ══════════════ NAVIGATION ══════════════ */
+#navbar {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  height:68px;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 5vw;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(24px) saturate(1.8);
+  -webkit-backdrop-filter:blur(24px) saturate(1.8);
+  border-bottom:1px solid rgba(109,40,217,.1);
+  transition:box-shadow .3s, background .3s;
+}
+#navbar.stuck { box-shadow:0 4px 24px rgba(79,29,172,.12); }
+
+/* Logo */
+.logo-wrap { display:flex; align-items:center; gap:11px; }
+.logo-img-box {
+  width:42px; height:42px; border-radius:12px; overflow:hidden;
+  background:var(--g-violet);
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 14px rgba(109,40,217,.35); flex-shrink:0;
+}
+.logo-img-box img {
+  width:100%; height:100%; object-fit:contain;
+}
+/* Fallback text logo if image not loaded */
+.logo-fallback {
+  font-family:var(--font); font-size:16px; font-weight:900;
+  color:white; letter-spacing:.5px; display:none;
+}
+.logo-text-group { line-height:1.15; }
+.logo-text-group strong {
+  display:block; font-size:15px; font-weight:800;
+  color:var(--carbon3); letter-spacing:-.2px;
+}
+.logo-text-group span {
+  font-size:10.5px; color:var(--v3); font-weight:500;
+  letter-spacing:.8px;
+}
+
+/* Nav links */
+.nav-links { display:flex; align-items:center; gap:28px; list-style:none; }
+.nav-links a {
+  font-size:14px; font-weight:500; color:var(--slate4);
+  transition:color .2s; position:relative; padding:4px 0;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:0; left:0;
+  width:0; height:2px; background:var(--v3);
+  border-radius:1px; transition:width .25s;
+}
+.nav-links a:hover { color:var(--v2); }
+.nav-links a:hover::after { width:100%; }
+
+.nav-cta {
+  background:var(--g-violet); color:white !important;
+  padding:10px 24px; border-radius:100px;
+  font-size:13.5px !important; font-weight:700 !important;
+  box-shadow:0 4px 16px rgba(109,40,217,.38);
+  transition:transform .2s, box-shadow .2s !important;
+  white-space:nowrap;
+}
+.nav-cta::after { display:none !important; }
+.nav-cta:hover { transform:translateY(-1px) !important; box-shadow:var(--s4) !important; }
+
+/* Hamburger */
+.hamburger {
+  display:none; flex-direction:column; gap:5px;
+  cursor:pointer; padding:6px; background:none; border:none;
+}
+.hamburger span {
+  display:block; width:22px; height:2px;
+  background:var(--carbon4); border-radius:1px; transition:.3s;
+}
+.hamburger.open span:nth-child(1) { transform:rotate(45deg) translate(5px,5px); }
+.hamburger.open span:nth-child(2) { opacity:0; }
+.hamburger.open span:nth-child(3) { transform:rotate(-45deg) translate(5px,-5px); }
+
+/* Mobile nav */
+.mob-nav {
+  display:none; flex-direction:column; gap:0;
+  position:fixed; top:68px; left:0; right:0;
+  background:rgba(255,255,255,.97); backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--slate2);
+  z-index:999; padding:12px 5vw 20px;
+  box-shadow:0 12px 40px rgba(0,0,0,.1);
+}
+.mob-nav.open { display:flex; }
+.mob-nav a {
+  display:block; padding:13px 0; font-size:15px; font-weight:500;
+  color:var(--carbon4); border-bottom:1px solid var(--slate2);
+  transition:color .2s;
+}
+.mob-nav a:last-child { border-bottom:none; }
+.mob-nav a:hover { color:var(--v2); }
+
+/* ══════════════ HERO SECTION ══════════════ */
+#hero {
+  min-height:100vh; position:relative;
+  display:flex; align-items:center;
+  padding:110px 5vw 80px;
+  overflow:hidden;
+  background:var(--carbon);
+}
+
+/* Animated gradient mesh background */
+#hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(105deg, rgba(10,6,30,.88) 0%, rgba(40,16,80,.75) 40%, rgba(10,6,30,.5) 100%),
+    url('https://images.unsplash.com/photo-1604754742629-3e5728249d73?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y29tcHV0ZXIlMjByZXBhaXJ8ZW58MHx8MHx8fDA%3D') center/cover no-repeat;
+  z-index: 0;
+}
+@keyframes mesh-shift {
+  0% { opacity:.8; transform:scale(1) rotate(0deg); }
+  100% { opacity:1; transform:scale(1.04) rotate(.5deg); }
+}
+
+/* Particle grid */
+.hero-grid {
+  position:absolute; inset:0; pointer-events:none; z-index:0;
+  background-image:
+    linear-gradient(rgba(124,58,237,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,58,237,.05) 1px, transparent 1px);
+  background-size:56px 56px;
+}
+
+/* Floating orbs */
+.orb {
+  position:absolute; border-radius:50%;
+  filter:blur(70px); pointer-events:none;
+}
+.orb-1 {
+  width:480px; height:480px;
+  background:radial-gradient(circle, rgba(109,40,217,.3), transparent 70%);
+  top:-80px; right:-80px;
+  animation:orb-drift 7s ease-in-out infinite;
+}
+.orb-2 {
+  width:320px; height:320px;
+  background:radial-gradient(circle, rgba(245,158,11,.12), transparent 70%);
+  bottom:-100px; left:5%;
+  animation:orb-drift 9s ease-in-out infinite reverse;
+}
+.orb-3 {
+  width:240px; height:240px;
+  background:radial-gradient(circle, rgba(124,58,237,.2), transparent 70%);
+  top:40%; left:-60px;
+  animation:orb-drift 6s ease-in-out infinite;
+}
+@keyframes orb-drift {
+  0%,100% { transform:translateY(0) scale(1); }
+  50% { transform:translateY(-20px) scale(1.05); }
+}
+
+/* Hero content */
+.hero-inner {
+  position:relative; z-index:2; max-width:680px;
+}
+
+.hero-chip {
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--glass2); backdrop-filter:blur(10px);
+  border:1px solid var(--glass-border2);
+  border-radius:100px; padding:7px 18px;
+  font-size:11px; font-weight:600; color:rgba(255,255,255,.85);
+  letter-spacing:2px; text-transform:uppercase; margin-bottom:28px;
+  animation:fade-in .8s ease forwards;
+}
+.pulse-dot {
+  width:7px; height:7px; background:#22c55e; border-radius:50%;
+  box-shadow:0 0 8px #22c55e; animation:pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.35;transform:scale(.75)} }
+
+.hero-h1 {
+  font-family:var(--font); font-weight:900;
+  font-size:clamp(44px,7.2vw,92px);
+  line-height:.96; letter-spacing:-2px; color:white;
+  margin-bottom:6px;
+  animation:slide-up .8s .15s both;
+}
+.hero-h1 .line-dim { display:block; color:rgba(255,255,255,.25); }
+.hero-h1 .line-glow {
+  display:block;
+  background:linear-gradient(90deg, #a78bfa 0%, #c4b5fd 50%, #fbbf24 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text; background-size:200% auto;
+  animation:shimmer 4s linear infinite;
+}
+@keyframes shimmer { 0%{background-position:0%} 100%{background-position:200%} }
+
+.hero-sub {
+  font-size:clamp(15px,1.8vw,18px); color:rgba(255,255,255,.65);
+  line-height:1.82; max-width:500px; margin:22px 0 40px;
+  animation:slide-up .8s .3s both;
+}
+.hero-sub b { color:#c4b5fd; font-weight:600; }
+
+/* CTA buttons */
+.hero-btns {
+  display:flex; gap:12px; flex-wrap:wrap; margin-bottom:56px;
+  animation:slide-up .8s .45s both;
+}
+.btn-call {
+  display:inline-flex; align-items:center; gap:9px;
+  background:var(--g-violet); color:white;
+  padding:15px 30px; border-radius:100px;
+  font-size:15px; font-weight:700; letter-spacing:-.1px;
+  box-shadow:0 8px 28px rgba(109,40,217,.45);
+  transition:transform .25s, box-shadow .25s;
+  border:none; cursor:pointer; white-space:nowrap;
+}
+.btn-call:hover { transform:translateY(-2px); box-shadow:0 12px 40px rgba(109,40,217,.6); }
+.btn-call svg { flex-shrink:0; }
+
+.btn-wa {
+  display:inline-flex; align-items:center; gap:9px;
+  background:#128c7e; color:white;
+  padding:15px 30px; border-radius:100px;
+  font-size:15px; font-weight:700;
+  box-shadow:0 8px 28px rgba(18,140,126,.35);
+  transition:transform .25s, box-shadow .25s;
+  white-space:nowrap;
+}
+.btn-wa:hover { transform:translateY(-2px); background:#0e7269; box-shadow:0 12px 40px rgba(18,140,126,.5); }
+
+.btn-book {
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--glass2); backdrop-filter:blur(10px);
+  color:white; border:1.5px solid var(--glass-border2);
+  padding:14px 26px; border-radius:100px;
+  font-size:14px; font-weight:600;
+  transition:all .25s; white-space:nowrap;
+}
+.btn-book:hover { background:var(--glass3); border-color:rgba(196,181,253,.5); transform:translateY(-2px); }
+
+/* Trust row */
+.hero-trust {
+  display:flex; gap:28px; flex-wrap:wrap;
+  padding-top:28px; border-top:1px solid rgba(255,255,255,.1);
+  animation:slide-up .8s .6s both;
+}
+.ht-item { display:flex; align-items:center; gap:10px; }
+.ht-ico {
+  width:38px; height:38px; border-radius:11px;
+  background:var(--glass); border:1px solid var(--glass-border);
+  display:flex; align-items:center; justify-content:center; font-size:17px;
+}
+.ht-b { display:block; font-size:15px; font-weight:800; color:white; line-height:1.1; }
+.ht-s { display:block; font-size:10.5px; color:rgba(255,255,255,.5); font-weight:400; letter-spacing:.5px; }
+
+/* Hero right — floating video cards */
+.hero-cards-stack {
+  position:absolute; right:5vw; top:50%; transform:translateY(-50%);
+  z-index:3; display:flex; flex-direction:column; gap:14px;
+  pointer-events:none;
+}
+.hero-vcard {
+  width:220px; height:140px; border-radius:18px; overflow:hidden;
+  border:2px solid rgba(255,255,255,.18);
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+  position:relative; flex-shrink:0;
+}
+.hero-vcard:nth-child(2) { margin-left:28px; animation-delay:-1.8s; }
+.hero-vcard:nth-child(3) { animation-delay:-3.5s; }
+.hero-vcard video,
+.hero-vcard img {
+  width:100%; height:100%; object-fit:cover; display:block;
+}
+.hero-vcard-label {
+  position:absolute; bottom:0; left:0; right:0;
+  background:linear-gradient(transparent, rgba(0,0,0,.75));
+  padding:18px 12px 10px;
+  font-size:10px; font-weight:700; color:white;
+  letter-spacing:1.5px; text-transform:uppercase;
+  font-family:var(--font2);
+}
+.hero-vcard { animation:card-bob 4s ease-in-out infinite; }
+@keyframes card-bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+
+@keyframes fade-in { from{opacity:0} to{opacity:1} }
+@keyframes slide-up { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+
+/* ══════════════ BRAND TICKER ══════════════ */
+#brands {
+  background:white; overflow:hidden;
+  border-top:1px solid var(--slate2); border-bottom:1px solid var(--slate2);
+  padding:40px 0;
+}
+.brands-label {
+  text-align:center; margin-bottom:24px;
+  font-size:11px; font-weight:600; color:var(--slate3);
+  letter-spacing:2.5px; text-transform:uppercase;
+  font-family:var(--font2);
+}
+
+.ticker-wrap {
+  overflow:hidden;
+  mask-image:linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-image:linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+.ticker {
+  display:flex; gap:0; width:max-content;
+  animation:ticker 28s linear infinite;
+}
+.ticker:hover { animation-play-state:paused; }
+@keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+.brand-chip {
+  display:inline-flex; align-items:center; gap:10px;
+  padding:0 28px; height:68px;
+  border-right:1px solid var(--slate2); flex-shrink:0;
+  cursor:default; transition:background .25s;
+}
+.brand-chip:hover { background:var(--vxl); }
+.brand-chip:hover .bc-name { color:var(--v2); }
+
+.bc-dot {
+  width:32px; height:32px; border-radius:9px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px; flex-shrink:0;
+}
+.bc-texts {}
+.bc-name {
+  font-family:var(--font); font-weight:800; font-size:13.5px;
+  color:var(--carbon3); letter-spacing:.4px; text-transform:uppercase;
+  transition:color .25s; white-space:nowrap;
+}
+.bc-sub {
+  font-size:9.5px; color:var(--slate3); font-weight:500;
+  letter-spacing:1.2px; text-transform:uppercase; margin-top:1px;
+  font-family:var(--font2);
+}
+
+/* Brand colors */
+.bc-cp   { background:#fff8e1; color:#e65100; }
+.bc-hik  { background:#ffeaea; color:#b71c1c; }
+.bc-dah  { background:#e3f2fd; color:#0d47a1; }
+.bc-dell { background:#e8f5e9; color:#1b5e20; }
+.bc-hp   { background:#f3e5f5; color:#6a1b9a; }
+.bc-len  { background:#e1f5fe; color:#01579b; }
+.bc-tp   { background:#e8f5e9; color:#2e7d32; }
+.bc-dl   { background:#ede7f6; color:#4527a0; }
+.bc-cis  { background:#fff3e0; color:#e65100; }
+.bc-sam  { background:#e3f2fd; color:#1565c0; }
+
+/* ══════════════ SECTION BASE ══════════════ */
+section { padding:96px 5vw; }
+.sec-tag {
+  display:inline-flex; align-items:center; gap:7px;
+  background:var(--vlt); color:var(--v2); border-radius:100px;
+  padding:5px 16px; font-size:11.5px; font-weight:700;
+  font-family:var(--font2); letter-spacing:1.5px; text-transform:uppercase;
+  margin-bottom:16px;
+}
+.sec-tag::before { content:'◆'; font-size:7px; }
+.sec-h {
+  font-family:var(--font); font-weight:900;
+  font-size:clamp(30px,3.8vw,50px);
+  line-height:1.06; letter-spacing:-1px; color:var(--carbon3);
+}
+.sec-h .accent { color:var(--v2); }
+.sec-h .muted  { color:var(--slate3); }
+.sec-p {
+  font-size:16px; color:var(--slate4); line-height:1.85;
+  font-weight:400; max-width:520px; margin-top:14px;
+}
+
+/* ══════════════ SERVICE CARDS WITH VIDEO ══════════════ */
+#services { background:var(--slate1); }
+
+.svc-head {
+  display:flex; justify-content:space-between; align-items:flex-end;
+  gap:32px; flex-wrap:wrap; margin-bottom:60px;
+}
+
+.svc-grid {
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:22px;
+}
+
+/* ─ Service Card ─ */
+.svc-card {
+  background:white; border-radius:var(--r4);
+  overflow:hidden; border:1.5px solid var(--slate2);
+  box-shadow:var(--s-card);
+  transition:transform .35s cubic-bezier(.4,0,.2,1),
+             box-shadow .35s,
+             border-color .35s;
+  cursor:pointer; position:relative;
+}
+.svc-card:hover {
+  transform:translateY(-8px);
+  box-shadow:var(--s-card-h);
+  border-color:var(--v5);
+}
+
+/* Video container */
+.svc-video-wrap {
+  width:100%; height:200px; position:relative;
+  overflow:hidden; background:var(--carbon2);
+  border-radius:var(--r3) var(--r3) 0 0;
+}
+
+.svc-video-wrap video {
+  width:100%; height:100%; object-fit:cover;
+  display:block;
+  /* Video loads lazily, initially hidden until ready */
+  opacity:0; transition:opacity .5s ease;
+}
+.svc-video-wrap video.loaded { opacity:1; }
+
+/* Fallback image (shown while/if video unavailable) */
+.svc-video-wrap .vid-fallback {
+  position:absolute; inset:0;
+  width:100%; height:100%; object-fit:cover;
+  z-index:1; transition:opacity .5s ease;
+}
+.svc-video-wrap video.loaded ~ .vid-fallback { opacity:0; z-index:0; }
+
+/* Gradient overlay on video */
+.vid-overlay {
+  position:absolute; inset:0; z-index:2;
+  background:linear-gradient(180deg, transparent 40%, rgba(0,0,0,.55) 100%);
+  pointer-events:none;
+}
+
+/* Service badge */
+.svc-badge {
+  position:absolute; top:12px; left:12px; z-index:3;
+  font-size:10px; font-weight:800; font-family:var(--font2);
+  letter-spacing:1.2px; text-transform:uppercase;
+  padding:4px 11px; border-radius:100px;
+  backdrop-filter:blur(8px);
+}
+.svc-badge.popular { background:rgba(109,40,217,.85); color:white; }
+.svc-badge.fast    { background:rgba(16,185,129,.85); color:white; }
+.svc-badge.value   { background:rgba(245,158,11,.85); color:white; }
+
+/* Play indicator */
+.vid-play-hint {
+  position:absolute; bottom:10px; right:12px; z-index:3;
+  display:flex; align-items:center; gap:5px;
+  background:rgba(0,0,0,.5); backdrop-filter:blur(6px);
+  border-radius:100px; padding:4px 10px;
+  font-size:9.5px; font-weight:700; color:white;
+  font-family:var(--font2); letter-spacing:1px;
+  opacity:0; transition:opacity .25s;
+}
+.svc-card:hover .vid-play-hint { opacity:1; }
+.vid-dot { width:6px; height:6px; background:#22c55e; border-radius:50%; animation:pulse 1.5s infinite; }
+
+/* Card body */
+.svc-body { padding:24px 22px 26px; }
+
+.svc-ico-row { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+.svc-ico {
+  width:44px; height:44px; border-radius:13px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:20px; flex-shrink:0;
+}
+.ico-v { background:var(--vlt); }
+.ico-a { background:var(--amber2); }
+.ico-g { background:var(--green2); }
+.ico-b { background:#dbeafe; }
+.ico-r { background:#fee2e2; }
+.ico-c { background:#cffafe; }
+
+.svc-card h3 {
+  font-family:var(--font); font-size:20px; font-weight:800;
+  color:var(--carbon3); letter-spacing:-.3px; line-height:1.2;
+}
+.svc-card p {
+  font-size:13.5px; color:var(--slate4); line-height:1.78;
+  margin:9px 0 16px;
+}
+
+.svc-features { list-style:none; display:flex; flex-direction:column; gap:6px; margin-bottom:20px; }
+.svc-features li {
+  font-size:12.5px; color:var(--slate5);
+  display:flex; align-items:center; gap:7px;
+}
+.svc-features li::before {
+  content:''; width:5px; height:5px; border-radius:50%;
+  background:var(--v3); flex-shrink:0;
+}
+
+.svc-link {
+  display:inline-flex; align-items:center; gap:5px;
+  font-size:13px; font-weight:700; color:var(--v2);
+  font-family:var(--font2); letter-spacing:.3px;
+  transition:gap .2s, color .2s;
+}
+.svc-link:hover { gap:9px; color:var(--v1); }
+
+/* VIDEO SOURCES — for each service card */
+/* NOTE TO OWNER: Replace these src URLs with your actual mp4/webm files.
+   Free sources listed at bottom of file. */
+
+/* ══════════════ WHY CHOOSE US ══════════════ */
+#why {
+  background:var(--carbon);
+  position:relative; overflow:hidden;
+}
+.why-orb1 {
+  position:absolute; width:600px; height:600px; border-radius:50%;
+  background:radial-gradient(circle,rgba(109,40,217,.22),transparent 70%);
+  top:-150px; right:-150px; pointer-events:none; filter:blur(40px);
+}
+.why-orb2 {
+  position:absolute; width:300px; height:300px; border-radius:50%;
+  background:radial-gradient(circle,rgba(245,158,11,.1),transparent 70%);
+  bottom:-80px; left:5%; pointer-events:none; filter:blur(40px);
+}
+
+.why-inner {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:80px; align-items:center; position:relative; z-index:2;
+}
+
+/* Left: video showcase */
+.why-visual { position:relative; }
+.why-vid-frame {
+  width:100%; border-radius:var(--r4); overflow:hidden;
+  position:relative; background:var(--carbon3);
+  box-shadow:0 32px 80px rgba(0,0,0,.6);
+  border:1px solid rgba(255,255,255,.08);
+}
+.why-vid-frame video,
+.why-vid-frame img {
+  width:100%; height:380px; object-fit:cover; display:block;
+}
+.why-vid-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(135deg,rgba(79,29,172,.35),transparent 60%);
+}
+.why-vid-badge {
+  position:absolute; bottom:20px; left:20px; right:20px;
+  background:rgba(255,255,255,.08); backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,.15); border-radius:var(--r2);
+  padding:16px 18px; display:flex; align-items:center; gap:14px;
+}
+.wvb-icon { font-size:26px; }
+.wvb-b { display:block; color:white; font-family:var(--font); font-size:15px; font-weight:800; }
+.wvb-s { color:rgba(255,255,255,.55); font-size:12px; margin-top:2px; }
+
+/* Rating float card */
+.why-rating-card {
+  position:absolute; top:-18px; right:-18px;
+  background:white; border-radius:18px; padding:16px 20px;
+  box-shadow:0 16px 48px rgba(0,0,0,.35);
+  text-align:center; min-width:110px;
+}
+.wrc-stars { color:var(--amber); font-size:13px; margin-bottom:4px; letter-spacing:1px; }
+.wrc-n { font-family:var(--font); font-size:28px; font-weight:900; color:var(--v2); line-height:1; }
+.wrc-l { font-size:10.5px; color:var(--slate3); font-family:var(--font2); letter-spacing:1px; margin-top:3px; }
+
+/* Right: points */
+.why-content {}
+.why-content .sec-tag { background:rgba(196,181,253,.1); color:#c4b5fd; }
+.why-content .sec-h { color:white; }
+.why-content .sec-h .muted { color:rgba(255,255,255,.3); }
+
+.why-points { display:flex; flex-direction:column; gap:13px; margin-top:36px; }
+.wp {
+  display:flex; align-items:flex-start; gap:14px;
+  background:var(--glass); border:1px solid var(--glass-border);
+  border-radius:var(--r3); padding:18px 16px;
+  transition:all .3s; cursor:default;
+}
+.wp:hover { background:var(--glass2); border-color:rgba(167,139,250,.3); transform:translateX(5px); }
+.wp-ico {
+  width:42px; height:42px; border-radius:12px;
+  background:rgba(124,58,237,.2); border:1px solid rgba(124,58,237,.25);
+  display:flex; align-items:center; justify-content:center;
+  font-size:19px; flex-shrink:0;
+}
+.wp-h { color:white; font-family:var(--font); font-size:14.5px; font-weight:800; margin-bottom:4px; }
+.wp-p { color:rgba(255,255,255,.52); font-size:13px; line-height:1.65; }
+
+.why-nums {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:12px; margin-top:32px;
+}
+.wn-box {
+  background:var(--glass); border:1px solid var(--glass-border);
+  border-radius:var(--r2); padding:18px 12px; text-align:center;
+  transition:all .25s;
+}
+.wn-box:hover { background:var(--glass2); border-color:rgba(167,139,250,.3); }
+.wn-n {
+  font-family:var(--font); font-size:32px; font-weight:900;
+  background:linear-gradient(135deg, #c4b5fd, #a78bfa);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text; line-height:1; margin-bottom:5px;
+}
+.wn-l { font-size:10px; color:rgba(255,255,255,.4); font-family:var(--font2); letter-spacing:1.5px; text-transform:uppercase; }
+
+/* ══════════════ TESTIMONIALS ══════════════ */
+#reviews { background:white; }
+.reviews-top { text-align:center; margin-bottom:56px; }
+.reviews-top .sec-p { margin:14px auto 0; text-align:center; }
+
+.rv-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.rv-card {
+  background:var(--slate1); border:1.5px solid var(--slate2);
+  border-radius:var(--r4); padding:28px 24px;
+  position:relative; overflow:hidden;
+  transition:all .3s; cursor:default;
+}
+.rv-card:hover { border-color:var(--v5); transform:translateY(-4px); box-shadow:var(--s3); }
+
+.rv-card::before {
+  content:'"'; position:absolute; top:8px; right:16px;
+  font-size:88px; font-family:var(--font); font-weight:900;
+  color:var(--v3); opacity:.06; line-height:1; pointer-events:none;
+}
+
+.rv-stars { display:flex; gap:2px; margin-bottom:14px; }
+.rv-stars span { color:var(--amber); font-size:14px; }
+.rv-txt { font-size:14px; color:var(--slate5); line-height:1.82; font-style:italic; margin-bottom:20px; }
+
+.rv-author { display:flex; align-items:center; gap:11px; }
+.rv-av {
+  width:40px; height:40px; border-radius:50%; color:white;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font); font-size:15px; font-weight:900; flex-shrink:0;
+}
+.rv-name { font-family:var(--font); font-size:14px; font-weight:800; color:var(--carbon3); }
+.rv-loc  { font-size:11px; color:var(--slate3); font-family:var(--font2); letter-spacing:.5px; margin-top:2px; }
+
+.rv-feat {
+  grid-column:span 2;
+  background:linear-gradient(135deg, var(--vxl), white);
+  border-color:var(--vlt);
+}
+
+/* ══════════════ ABOUT ══════════════ */
+#about { background:var(--slate1); }
+.about-grid { display:grid; grid-template-columns:1fr 1.15fr; gap:72px; align-items:center; }
+
+.about-img-col { position:relative; }
+.about-img {
+  width:100%; border-radius:var(--r4); overflow:hidden;
+  box-shadow:var(--s5);
+}
+.about-img video,
+.about-img img { width:100%; height:440px; object-fit:cover; display:block; }
+
+.about-float {
+  position:absolute; bottom:-16px; right:-16px;
+  background:white; border-radius:20px;
+  padding:18px 20px; box-shadow:var(--s4); text-align:center; min-width:160px;
+}
+.af-ico { font-size:26px; margin-bottom:6px; }
+.af-n { font-family:var(--font); font-size:30px; font-weight:900; color:var(--v2); line-height:1; }
+.af-l { font-size:11px; color:var(--slate3); font-family:var(--font2); letter-spacing:1px; margin-top:4px; }
+
+.about-tag-card {
+  position:absolute; top:-16px; left:-16px;
+  background:var(--g-violet); border-radius:18px;
+  padding:14px 18px; box-shadow:0 8px 28px rgba(109,40,217,.45);
+}
+.atc-name { font-family:var(--font); font-size:15px; font-weight:800; color:white; }
+.atc-role { font-size:11px; color:rgba(255,255,255,.7); font-family:var(--font2); letter-spacing:.5px; margin-top:3px; }
+
+.about-txt { font-size:15.5px; color:var(--slate4); line-height:1.9; margin-bottom:16px; }
+
+.owner-row {
+  display:flex; align-items:center; gap:14px;
+  background:white; border:1.5px solid var(--slate2);
+  border-radius:var(--r2); padding:16px 18px; margin-top:28px;
+  box-shadow:var(--s1);
+}
+.ow-av {
+  width:52px; height:52px; border-radius:50%;
+  background:var(--g-violet); color:white;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font); font-size:20px; font-weight:900; flex-shrink:0;
+  box-shadow:0 4px 14px rgba(109,40,217,.35);
+}
+.ow-name { font-family:var(--font); font-size:17px; font-weight:800; color:var(--carbon3); }
+.ow-role { font-size:12px; color:var(--v3); font-family:var(--font2); letter-spacing:.5px; }
+
+.vals-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:24px; }
+.val {
+  display:flex; gap:11px; align-items:flex-start;
+  background:white; border:1px solid var(--slate2);
+  border-radius:var(--r2); padding:14px 12px; transition:border-color .2s;
+}
+.val:hover { border-color:var(--v5); }
+.val-ico {
+  width:32px; height:32px; border-radius:9px;
+  background:var(--vlt); display:flex; align-items:center;
+  justify-content:center; font-size:15px; flex-shrink:0; margin-top:1px;
+}
+.val h5 { font-family:var(--font); font-size:13px; font-weight:800; color:var(--carbon3); margin-bottom:3px; }
+.val p { font-size:12px; color:var(--slate4); line-height:1.6; }
+
+/* ══════════════ BOOKING ══════════════ */
+#booking { background:white; }
+.book-grid { display:grid; grid-template-columns:1fr 1.15fr; gap:72px; align-items:start; }
+
+.book-left {}
+.book-left .sec-p { margin-bottom:36px; }
+
+.steps { display:flex; flex-direction:column; position:relative; gap:0; }
+.steps::before {
+  content:''; position:absolute; left:21px; top:22px; bottom:22px; width:2px;
+  background:linear-gradient(180deg, var(--v3) 0%, var(--vlt) 80%, transparent 100%);
+}
+.step { display:flex; gap:18px; padding-bottom:26px; }
+.step:last-child { padding-bottom:0; }
+.step-num {
+  width:44px; height:44px; border-radius:50%;
+  background:var(--g-violet); color:white;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font2); font-size:12px; font-weight:700;
+  letter-spacing:1px; flex-shrink:0; z-index:1; position:relative;
+  box-shadow:0 4px 14px rgba(109,40,217,.38);
+}
+.step-txt { padding-top:9px; }
+.step-txt h4 { font-family:var(--font); font-size:15px; font-weight:800; color:var(--carbon3); margin-bottom:3px; }
+.step-txt p { font-size:13px; color:var(--slate4); line-height:1.7; }
+
+/* Form card */
+.form-card {
+  background:var(--carbon); border-radius:var(--r5);
+  overflow:hidden; box-shadow:0 24px 64px rgba(0,0,0,.2);
+  border:1px solid rgba(255,255,255,.06);
+}
+.form-header {
+  background:var(--g-violet); padding:26px 32px;
+  position:relative; overflow:hidden;
+}
+.form-header::after {
+  content:''; position:absolute; top:-40px; right:-40px;
+  width:160px; height:160px; border-radius:50%;
+  background:rgba(255,255,255,.07);
+}
+.form-header h3 { font-family:var(--font); font-size:22px; font-weight:900; color:white; margin-bottom:4px; }
+.form-header p { font-size:13px; color:rgba(255,255,255,.7); font-family:var(--font2); }
+
+.form-body { padding:30px 32px; }
+
+.success-msg {
+  display:none; background:rgba(16,185,129,.1); border:1px solid rgba(16,185,129,.35);
+  border-radius:12px; padding:13px 16px; color:#34d399;
+  font-size:13.5px; font-weight:600; margin-bottom:18px; text-align:center;
+  font-family:var(--font2);
+}
+
+.fg { margin-bottom:16px; }
+.fg label {
+  display:block; font-family:var(--font2); font-size:10px;
+  letter-spacing:2px; text-transform:uppercase; color:var(--slate3);
+  margin-bottom:7px; font-weight:600;
+}
+.fg input, .fg select, .fg textarea {
+  width:100%; background:rgba(255,255,255,.07);
+  border:1.5px solid rgba(255,255,255,.12);
+  border-radius:12px; padding:12px 16px;
+  font-family:var(--font); font-size:14.5px; color:white;
+  outline:none; transition:border-color .2s, background .2s;
+  -webkit-appearance:none;
+}
+.fg input:focus, .fg select:focus, .fg textarea:focus {
+  border-color:var(--v4); background:rgba(255,255,255,.1);
+}
+.fg input::placeholder, .fg textarea::placeholder { color:rgba(255,255,255,.3); }
+.fg select { cursor:pointer; color:rgba(255,255,255,.85); }
+.fg select option { background:var(--carbon3); color:white; }
+.fg textarea { resize:vertical; min-height:90px; }
+
+.fg-2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+
+.form-submit {
+  width:100%; padding:15px; border:none; cursor:pointer;
+  font-family:var(--font); font-size:16px; font-weight:900;
+  letter-spacing:.2px; border-radius:100px; margin-top:4px;
+}
+.form-note {
+  text-align:center; margin-top:12px; font-size:11px;
+  color:rgba(255,255,255,.3); font-family:var(--font2); letter-spacing:.5px;
+}
+
+/* ══════════════ CONTACT ══════════════ */
+#contact { background:var(--slate1); }
+.contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:start; }
+
+.ct-card {
+  display:flex; align-items:flex-start; gap:14px;
+  background:white; border:1.5px solid var(--slate2);
+  border-radius:var(--r3); padding:18px 16px; margin-bottom:14px;
+  text-decoration:none; color:inherit;
+  transition:all .25s; box-shadow:var(--s1);
+}
+.ct-card:hover { border-color:var(--v5); transform:translateX(4px); box-shadow:var(--s2); }
+.ct-ico {
+  width:46px; height:46px; border-radius:13px;
+  background:var(--vlt); display:flex; align-items:center;
+  justify-content:center; font-size:20px; flex-shrink:0;
+}
+.ct-lbl { font-family:var(--font2); font-size:9.5px; letter-spacing:2px; text-transform:uppercase; color:var(--slate3); margin-bottom:3px; }
+.ct-val { font-family:var(--font); font-size:17px; font-weight:800; color:var(--carbon3); }
+.ct-sub { font-size:12px; color:var(--slate4); margin-top:2px; }
+
+.hours-box {
+  background:white; border:1.5px solid var(--slate2);
+  border-radius:var(--r3); padding:22px 20px; margin-top:14px; box-shadow:var(--s1);
+}
+.hours-box h4 { font-family:var(--font); font-size:16px; font-weight:800; color:var(--v2); margin-bottom:16px; }
+.h-row { display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--slate2); font-size:13.5px; }
+.h-row:last-child { border-bottom:none; }
+.h-day { color:var(--slate4); }
+.h-time { font-family:var(--font2); font-size:12px; font-weight:700; color:var(--carbon3); }
+
+.areas-box {
+  background:linear-gradient(135deg,var(--vxl),white);
+  border:1.5px solid var(--vlt); border-radius:var(--r3);
+  padding:20px 18px; margin-top:14px;
+}
+.areas-box h4 { font-family:var(--font2); font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--v2); margin-bottom:10px; font-weight:700; }
+.areas-box p { font-size:13.5px; color:var(--slate4); line-height:2; }
+
+/* ══════════════ FOOTER ══════════════ */
+footer {
+  background:var(--carbon); padding:64px 5vw 28px;
+  border-top:1px solid rgba(255,255,255,.07);
+}
+.ft-grid { display:grid; grid-template-columns:1.8fr 1fr 1fr; gap:56px; margin-bottom:52px; }
+.ft-about p { font-size:13.5px; color:rgba(255,255,255,.42); line-height:1.8; margin:16px 0 22px; max-width:290px; }
+
+.ft-socials { display:flex; gap:9px; }
+.ft-soc {
+  width:36px; height:36px; background:var(--glass); border:1px solid var(--glass-border);
+  border-radius:9px; display:flex; align-items:center; justify-content:center;
+  font-size:14px; transition:all .2s; text-decoration:none;
+}
+.ft-soc:hover { background:rgba(109,40,217,.3); border-color:rgba(124,58,237,.5); transform:translateY(-2px); }
+
+.ft-col h4 {
+  font-family:var(--font); font-size:13px; font-weight:800;
+  text-transform:uppercase; letter-spacing:1px;
+  color:rgba(255,255,255,.45); margin-bottom:18px;
+}
+.ft-links { list-style:none; display:flex; flex-direction:column; gap:11px; }
+.ft-links a { font-size:13.5px; color:rgba(255,255,255,.55); transition:color .2s; }
+.ft-links a:hover { color:#c4b5fd; }
+
+.ft-cta-box {
+  margin-top:22px; background:rgba(109,40,217,.12);
+  border:1px solid rgba(109,40,217,.25); border-radius:16px; padding:16px;
+}
+.ft-cta-box small { font-family:var(--font2); font-size:9.5px; letter-spacing:2px; text-transform:uppercase; color:var(--v5); }
+.ft-cta-box a { font-family:var(--font); font-size:19px; font-weight:900; color:white; display:block; margin-top:4px; }
+
+.ft-bottom {
+  display:flex; justify-content:space-between; align-items:center;
+  padding-top:22px; border-top:1px solid rgba(255,255,255,.07);
+  flex-wrap:wrap; gap:12px;
+}
+.ft-bottom p { font-family:var(--font2); font-size:11px; color:rgba(255,255,255,.28); letter-spacing:.5px; }
+.ft-bottom span { color:var(--v5); }
+
+/* ══════════════ FLOATING WA ══════════════ */
+.wa-float {
+  position:fixed; bottom:26px; right:26px; z-index:9000;
+  width:56px; height:56px; border-radius:50%;
+  background:linear-gradient(135deg,#128c7e,#25d366);
+  color:white; display:flex; align-items:center; justify-content:center;
+  font-size:26px; text-decoration:none;
+  box-shadow:0 8px 28px rgba(37,211,102,.45);
+  animation:wa-bob 3s ease-in-out infinite;
+  transition:transform .2s;
+}
+.wa-float:hover { animation-play-state:paused; transform:scale(1.12) !important; }
+@keyframes wa-bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+
+/* ══════════════ REVEAL ANIMATIONS ══════════════ */
+.rev,.rev-l,.rev-r {
+  opacity:0; transition:opacity .7s cubic-bezier(.4,0,.2,1), transform .7s cubic-bezier(.4,0,.2,1);
+}
+.rev   { transform:translateY(26px); }
+.rev-l { transform:translateX(-26px); }
+.rev-r { transform:translateX(26px); }
+.rev.in,.rev-l.in,.rev-r.in { opacity:1; transform:none; }
+
+/* ══════════════ RESPONSIVE ══════════════ */
+@media(max-width:1100px) {
+  .svc-grid { grid-template-columns:1fr 1fr; }
+  .hero-cards-stack { display:none; }
+  .why-inner { grid-template-columns:1fr; gap:48px; }
+  .why-visual { display:none; }
+  .why-nums { grid-template-columns:repeat(4,1fr); }
+}
+@media(max-width:840px) {
+  .about-grid, .book-grid, .contact-grid { grid-template-columns:1fr; gap:40px; }
+  .rv-grid { grid-template-columns:1fr; }
+  .rv-feat { grid-column:span 1; }
+  .ft-grid { grid-template-columns:1fr 1fr; }
+  .fg-2 { grid-template-columns:1fr; }
+  .why-nums { grid-template-columns:repeat(2,1fr); }
+  .vals-grid { grid-template-columns:1fr; }
+  .about-float { display:none; }
+  .about-tag-card { display:none; }
+}
+@media(max-width:640px) {
+  section { padding:72px 4vw; }
+  .svc-grid { grid-template-columns:1fr; }
+  .hero-btns { flex-direction:column; }
+  .hero-btns a,.hero-btns button { width:100%; justify-content:center; }
+  .nav-links { display:none; }
+  .hamburger { display:flex; }
+  .hero-trust { gap:20px; }
+  .ft-grid { grid-template-columns:1fr; }
+  .why-nums { grid-template-columns:repeat(2,1fr); }
+  .form-body { padding:22px 20px; }
+}
+@media(max-width:400px) {
+  .hero-h1 { font-size:38px; }
+  .hero-trust { flex-direction:column; gap:14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Floating WhatsApp -->
+<a class="wa-float" href="https://wa.me/918105751994?text=Hello%2C%20I%20need%20IT%20services" target="_blank" aria-label="WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.121 1.535 5.851L.057 23.5a.5.5 0 00.608.63l5.805-1.523A11.96 11.96 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.998 0-3.87-.538-5.476-1.474l-.392-.232-4.054 1.063 1.082-3.943-.254-.405A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+</a>
+
+<!-- ════════════════ NAVBAR ════════════════ -->
+<nav id="navbar">
+  <!-- LOGO: Replace the src below with your actual logo file path, e.g. src="logo.png" -->
+  <a href="#hero" class="logo-wrap">
+    <div class="logo-img-box" style="background:transparent; border:none; box-shadow:none;">
+  <img
+    src="dj_logos-removebg-preview.png"
+    alt="Dali Josh Infotech Logo"
+    style="width:52px; height:52px; object-fit:contain;"
+  >
+</div>
+      <!-- Fallback text if logo image not found -->
+      <span class="logo-fallback" style="display:none; width:100%; height:100%; align-items:center; justify-content:center; font-family:var(--font); font-size:16px; font-weight:900; color:white; letter-spacing:.5px;">DJ</span>
+    </div>
+    <div class="logo-text-group">
+      <strong>Dali Joso Infotech</strong>
+      <span>Nelamangala · Bangalore</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="tel:+918105751994" class="nav-cta">📞 Call Now</a></li>
+  </ul>
+
+  <button class="hamburger" id="ham" onclick="toggleMob()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<nav class="mob-nav" id="mobNav">
+  <a href="#services"  onclick="closeMob()">Services</a>
+  <a href="#why"       onclick="closeMob()">Why Choose Us</a>
+  <a href="#reviews"   onclick="closeMob()">Reviews</a>
+  <a href="#about"     onclick="closeMob()">About</a>
+  <a href="#contact"   onclick="closeMob()">Contact</a>
+  <a href="#booking"   onclick="closeMob()" style="color:var(--v2);font-weight:800">📅 Book a Service</a>
+</nav>
+
+<!-- ════════════════ HERO ════════════════ -->
+<section id="hero">
+  <div class="hero-mesh"></div>
+  <div class="hero-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="hero-inner">
+    <div class="hero-chip">
+      <span class="pulse-dot"></span>
+      Nelamangala · Bangalore · Available Now
+    </div>
+
+    <h1 class="hero-h1">
+      <span class="line-dim">Your City.</span>
+      <span class="line-glow">Secured &<br>Connected.</span>
+    </h1>
+
+    <p class="hero-sub">
+      Professional <b>CCTV installation</b>, computer repair, networking &amp; IT services for homes &amp; businesses.
+      Fast response. <b>Doorstep service</b> across Bangalore.
+    </p>
+
+    <div class="hero-btns">
+      <a href="tel:+918105751994" class="btn-call">
+        <svg width="17" height="17" fill="none" viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C9.6 21 3 14.4 3 6c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z" fill="white"/></svg>
+        Call +91 81057 51994
+      </a>
+      <a href="https://wa.me/918105751994?text=Hi%2C+I+need+IT+support" class="btn-wa" target="_blank">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.121 1.535 5.851L.057 23.5a.5.5 0 00.608.63l5.805-1.523A11.96 11.96 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.998 0-3.87-.538-5.476-1.474l-.392-.232-4.054 1.063 1.082-3.943-.254-.405A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        WhatsApp Us
+      </a>
+      <a href="#booking" class="btn-book">Book a Visit →</a>
+    </div>
+
+    <div class="hero-trust">
+      <div class="ht-item">
+        <div class="ht-ico">📹</div>
+        <div><span class="ht-b">500+</span><span class="ht-s">Cameras Installed</span></div>
+      </div>
+      <div class="ht-item">
+        <div class="ht-ico">🔧</div>
+        <div><span class="ht-b">800+</span><span class="ht-s">Devices Repaired</span></div>
+      </div>
+      <div class="ht-item">
+        <div class="ht-ico">⭐</div>
+        <div><span class="ht-b">5 Star</span><span class="ht-s">Google Rating</span></div>
+      </div>
+      <div class="ht-item">
+        <div class="ht-ico">🚀</div>
+        <div><span class="ht-b">Same Day</span><span class="ht-s">Doorstep Service</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating video cards — desktop only -->
+  <div class="hero-cards-stack">
+    <div class="hero-vcard">
+      <!--
+        REPLACE with your CCTV video:
+        <video autoplay muted loop playsinline>
+          <source src="videos/cctv-hero.mp4" type="video/mp4">
+        </video>
+      -->
+      <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=480&q=75" alt="CCTV Security">
+      <div class="hero-vcard-label">CCTV Security</div>
+    </div>
+    <div class="hero-vcard">
+      <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=480&q=75" alt="Computer Repair">
+      <div class="hero-vcard-label">Computer Repair</div>
+    </div>
+    <div class="hero-vcard">
+      <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=480&q=75" alt="Networking">
+      <div class="hero-vcard-label">Networking</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ BRANDS ════════════════ -->
+<div id="brands">
+  <p class="brands-label">Trusted brands we install &amp; service</p>
+  <div class="ticker-wrap">
+    <div class="ticker" id="ticker">
+      <!-- Set 1 -->
+      <div class="brand-chip"><div class="bc-dot bc-cp">📷</div><div class="bc-texts"><div class="bc-name">CP Plus</div><div class="bc-sub">CCTV · Security</div></div></div>
+      <div class="brand-chip"><div class="bc-dot bc-hik">🔴</div><div class="bc-texts"><div class="bc-name">Hikvision</div><div class="bc-sub">Surveillance</div></div></div>
+      <div class="brand-chip"><div class="bc-dot bc-dah">🔵</div><div class="bc-texts"><div class="bc-name">Dahua</div><div class="bc-sub">CCTV Systems</div></div></div>
+      <div class="brand-chip"><div class="bc-dot bc-dell">💻</div><div class="bc-texts"><div class="bc-name">Dell</div><div class="bc-sub">Laptops · Servers</div></div></div>
+      <div class="brand-chip"><div class="bc-dot bc-hp">🖨️</div><div class="bc-texts"><div class="bc-name">HP</div><div class="bc-sub">Computers</div></div></div>
+      <div class="brand-chip"><div class="bc-dot bc-len">📘</div><div class="bc-texts"><div class="bc-name">Lenovo</div><div class="bc-sub">Laptops</div></div></div>
+      <div class="brand-chip"><div class="bc-dot bc-tp">🌐</div><div class="bc-texts"><div class="bc-name">TP-Link</div><div class="bc-sub">Routers · Switches</div></div></div>
+      <div class="brand-chip"><div class="bc-dot bc-dl">🔗</div><div class="bc-texts"><div class="bc-name">D-Link</div><div class="bc-sub">Networking</div></div></div>
+      <div class="brand-chip"><div class="bc-dot bc-cis">🏢</div><div class="bc-texts"><div class="bc-name">Cisco</div><div class="bc-sub">Enterprise</div></div></div>
+      <div class="brand-chip"><div class="bc-dot bc-sam">📱</div><div class="bc-texts"><div class="bc-name">Samsung</div><div class="bc-sub">Devices</div></div></div>
+      <!-- Set 2 (duplicate — infinite loop) -->
+      <div class="brand-chip"><div class="bc-dot bc-cp">📷</div><div class="bc-texts"><div class="bc-name">CP Plus</div><div class="bc-sub">CCTV · Security</div></div></div>
+      <div class="brand-chip"><div class="bc-dot bc-hik">🔴</div><div class="bc-texts"><div class="bc-name">Hikvision</div><div class="bc-sub">Surveillance</div></div></div>
+      <div class="brand-chip"><div class="bc-dot bc-dah">🔵</div><div class="bc-texts"><div class="bc-name">Dahua</div><div class="bc-sub">CCTV Systems</div></div></div>
+      <div class="brand-chip"><div class="bc-dot bc-dell">💻</div><div class="bc-texts"><div class="bc-name">Dell</div><div class="bc-sub">Laptops · Servers</div></div></div>
+      <div class="brand-chip"><div class="bc-dot bc-hp">🖨️</div><div class="bc-texts"><div class="bc-name">HP</div><div class="bc-sub">Computers</div></div></div>
+      <div class="brand-chip"><div class="bc-dot bc-len">📘</div><div class="bc-texts"><div class="bc-name">Lenovo</div><div class="bc-sub">Laptops</div></div></div>
+      <div class="brand-chip"><div class="bc-dot bc-tp">🌐</div><div class="bc-texts"><div class="bc-name">TP-Link</div><div class="bc-sub">Routers · Switches</div></div></div>
+      <div class="brand-chip"><div class="bc-dot bc-dl">🔗</div><div class="bc-texts"><div class="bc-name">D-Link</div><div class="bc-sub">Networking</div></div></div>
+      <div class="brand-chip"><div class="bc-dot bc-cis">🏢</div><div class="bc-texts"><div class="bc-name">Cisco</div><div class="bc-sub">Enterprise</div></div></div>
+      <div class="brand-chip"><div class="bc-dot bc-sam">📱</div><div class="bc-texts"><div class="bc-name">Samsung</div><div class="bc-sub">Devices</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SERVICES ════════════════ -->
+<section id="services">
+  <div class="svc-head">
+    <div class="rev-l">
+      <div class="sec-tag">Our Services</div>
+      <h2 class="sec-h">Everything Your<br>Tech <span class="accent">Needs.</span></h2>
+      <p class="sec-p">CCTV, repairs, networking — one trusted partner for all your IT needs in Bangalore.</p>
+    </div>
+    <a href="#booking" style="display:inline-flex;align-items:center;gap:8px;border:2px solid var(--v2);color:var(--v2);padding:12px 26px;border-radius:100px;font-weight:700;font-size:14px;transition:all .25s;white-space:nowrap" onmouseover="this.style.background='var(--v2)';this.style.color='white'" onmouseout="this.style.background='';this.style.color='var(--v2)'" class="rev-r">Book a Service →</a>
+  </div>
+
+  <div class="svc-grid">
+
+    <!-- ── CARD 1: CCTV ── -->
+    <div class="svc-card rev">
+      <div class="svc-video-wrap">
+        <!--
+        ╔══════════════════════════════════════════════════╗
+        ║  REPLACE VIDEO SOURCES WITH YOUR OWN FILES      ║
+        ║  Recommended: 5–10 sec loop, 720p, <2MB         ║
+        ║  Free sources listed at bottom of this file     ║
+        ╚══════════════════════════════════════════════════╝
+        Download CCTV video from:
+        https://www.pexels.com/search/videos/security%20camera/
+        Save as: videos/cctv.mp4
+        -->
+        <video
+          autoplay muted loop playsinline
+          loading="lazy"
+          data-src="videos/cctv.mp4"
+          poster="https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=600&q=70"
+        >
+          <source src="videos/cctv.mp4" type="video/mp4">
+          <source src="videos/cctv.webm" type="video/webm">
+        </video>
+        <img class="vid-fallback" src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=600&q=70" alt="CCTV Installation" loading="lazy">
+        <div class="vid-overlay"></div>
+        <span class="svc-badge popular">Most Popular</span>
+        <div class="vid-play-hint"><span class="vid-dot"></span>LIVE PREVIEW</div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-ico-row">
+          <div class="svc-ico ico-v">📹</div>
+          <h3>CCTV Installation</h3>
+        </div>
+        <p>HD &amp; 4K security cameras for homes, shops &amp; offices. Remote mobile live viewing.</p>
+        <ul class="svc-features">
+          <li>CP Plus, Hikvision, Dahua</li>
+          <li>DVR / NVR Configuration</li>
+          <li>Night Vision &amp; 4K Setup</li>
+          <li>Remote Mobile Live View</li>
+        </ul>
+        <a href="#booking" class="svc-link">Book Installation →</a>
+      </div>
+    </div>
+
+    <!-- ── CARD 2: Computer Repair ── -->
+    <div class="svc-card rev" style="transition-delay:.06s">
+      <div class="svc-video-wrap">
+        <!--
+        Download Computer Repair video from:
+        https://www.pexels.com/search/videos/laptop%20repair/
+        Save as: videos/repair.mp4
+        -->
+        <video autoplay muted loop playsinline loading="lazy"
+          poster="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600&q=70">
+          <source src="videos/repair.mp4" type="video/mp4">
+          <source src="videos/repair.webm" type="video/webm">
+        </video>
+        <img class="vid-fallback" src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600&q=70" alt="Computer Repair" loading="lazy">
+        <div class="vid-overlay"></div>
+        <span class="svc-badge fast">Same Day</span>
+        <div class="vid-play-hint"><span class="vid-dot"></span>LIVE PREVIEW</div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-ico-row">
+          <div class="svc-ico ico-a">🖥️</div>
+          <h3>Computer &amp; Laptop Repair</h3>
+        </div>
+        <p>Doorstep diagnosis &amp; repair for all brands. Fast turnaround, transparent pricing.</p>
+        <ul class="svc-features">
+          <li>Hardware Repair &amp; Upgrades</li>
+          <li>OS Installation &amp; Recovery</li>
+          <li>Virus Removal &amp; Cleanup</li>
+          <li>Screen, Battery &amp; Data Recovery</li>
+        </ul>
+        <a href="#booking" class="svc-link">Get Repair Quote →</a>
+      </div>
+    </div>
+
+    <!-- ── CARD 3: Laptop Sales ── -->
+    <div class="svc-card rev" style="transition-delay:.12s">
+      <div class="svc-video-wrap">
+        <!--
+        Download Laptop Sales video from:
+        https://www.pexels.com/search/videos/laptop/
+        Save as: videos/laptop.mp4
+        -->
+        <video autoplay muted loop playsinline loading="lazy"
+          poster="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&q=70">
+          <source src="videos/laptop.mp4" type="video/mp4">
+          <source src="videos/laptop.webm" type="video/webm">
+        </video>
+        <img class="vid-fallback" src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&q=70" alt="Laptop Sales" loading="lazy">
+        <div class="vid-overlay"></div>
+        <span class="svc-badge value">New Stock</span>
+        <div class="vid-play-hint"><span class="vid-dot"></span>LIVE PREVIEW</div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-ico-row">
+          <div class="svc-ico ico-g">💻</div>
+          <h3>Laptop &amp; Computer Sales</h3>
+        </div>
+        <p>New &amp; certified refurbished laptops. Free setup &amp; configuration included.</p>
+        <ul class="svc-features">
+          <li>All Leading Brands</li>
+          <li>Certified Refurbished Laptops</li>
+          <li>EMI Options Available</li>
+          <li>Free Setup &amp; Warranty Support</li>
+        </ul>
+        <a href="#booking" class="svc-link">Check Availability →</a>
+      </div>
+    </div>
+
+    <!-- ── CARD 4: Networking ── -->
+    <div class="svc-card rev" style="transition-delay:.04s">
+      <div class="svc-video-wrap">
+        <!--
+        Download Networking video from:
+        https://www.pexels.com/search/videos/network%20server/
+        Save as: videos/network.mp4
+        -->
+        <video autoplay muted loop playsinline loading="lazy"
+          poster="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&q=70">
+          <source src="videos/network.mp4" type="video/mp4">
+          <source src="videos/network.webm" type="video/webm">
+        </video>
+        <img class="vid-fallback" src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&q=70" alt="Networking" loading="lazy">
+        <div class="vid-overlay"></div>
+        <div class="vid-play-hint"><span class="vid-dot"></span>LIVE PREVIEW</div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-ico-row">
+          <div class="svc-ico ico-b">🌐</div>
+          <h3>Networking Setup</h3>
+        </div>
+        <p>Wi-Fi, LAN &amp; enterprise networking for homes and offices. Fast, stable internet.</p>
+        <ul class="svc-features">
+          <li>Home &amp; Office Wi-Fi Setup</li>
+          <li>LAN / Ethernet Cabling</li>
+          <li>Router &amp; Switch Config</li>
+          <li>Firewall &amp; Network Security</li>
+        </ul>
+        <a href="#booking" class="svc-link">Request Setup →</a>
+      </div>
+    </div>
+
+    <!-- ── CARD 5: AMC ── -->
+    <div class="svc-card rev" style="transition-delay:.09s">
+      <div class="svc-video-wrap">
+        <!--
+        Download AMC/Maintenance video from:
+        https://www.pexels.com/search/videos/technician%20computer/
+        Save as: videos/amc.mp4
+        -->
+        <video autoplay muted loop playsinline loading="lazy"
+          poster="https://images.unsplash.com/photo-1581092335878-2d9ff86ca2bf?w=600&q=70">
+          <source src="videos/amc.mp4" type="video/mp4">
+          <source src="videos/amc.webm" type="video/webm">
+        </video>
+        <img class="vid-fallback" src="https://images.unsplash.com/photo-1581092335878-2d9ff86ca2bf?w=600&q=70" alt="AMC Maintenance" loading="lazy">
+        <div class="vid-overlay"></div>
+        <span class="svc-badge value">Best Value</span>
+        <div class="vid-play-hint"><span class="vid-dot"></span>LIVE PREVIEW</div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-ico-row">
+          <div class="svc-ico ico-r">🔧</div>
+          <h3>AMC Maintenance</h3>
+        </div>
+        <p>Annual Maintenance Contracts — regular check-ins, priority support &amp; discounted repairs.</p>
+        <ul class="svc-features">
+          <li>Scheduled Preventive Checks</li>
+          <li>Priority Response SLA</li>
+          <li>CCTV &amp; Network Maintenance</li>
+          <li>Custom Plans for Businesses</li>
+        </ul>
+        <a href="#booking" class="svc-link">Get AMC Quote →</a>
+      </div>
+    </div>
+
+    <!-- ── CARD 6: Doorstep ── -->
+    <div class="svc-card rev" style="transition-delay:.14s">
+      <div class="svc-video-wrap">
+        <!--
+        Download Doorstep/Service video from:
+        https://www.pexels.com/search/videos/it+support/
+        Save as: videos/doorstep.mp4
+        -->
+        <video autoplay muted loop playsinline loading="lazy"
+          poster="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=70">
+          <source src="videos/doorstep.mp4" type="video/mp4">
+          <source src="videos/doorstep.webm" type="video/webm">
+        </video>
+        <img class="vid-fallback" src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=70" alt="Doorstep IT Support" loading="lazy">
+        <div class="vid-overlay"></div>
+        <span class="svc-badge fast">Fast Response</span>
+        <div class="vid-play-hint"><span class="vid-dot"></span>LIVE PREVIEW</div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-ico-row">
+          <div class="svc-ico ico-c">⚡</div>
+          <h3>Doorstep IT Support</h3>
+        </div>
+        <p>We come to you. Same-day visits across Nelamangala &amp; surrounding Bangalore areas.</p>
+        <ul class="svc-features">
+          <li>Same / Next Day Visits</li>
+          <li>All Nelamangala Areas</li>
+          <li>Office IT Support</li>
+          <li>Emergency Breakdown Help</li>
+        </ul>
+        <a href="#booking" class="svc-link">Schedule Visit →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════ WHY US ════════════════ -->
+<section id="why">
+  <div class="why-orb1"></div>
+  <div class="why-orb2"></div>
+  <div class="why-inner">
+
+    <div class="why-visual rev-l">
+      <div class="why-vid-frame">
+        <!--
+        Replace with your own office/team video:
+        <video autoplay muted loop playsinline>
+          <source src="videos/team.mp4" type="video/mp4">
+        </video>
+        -->
+        <img src="https://images.unsplash.com/photo-1563770660941-20978e870e26?w=800&q=75" alt="Professional IT Service" loading="lazy">
+        <div class="why-vid-overlay"></div>
+        <div class="why-vid-badge">
+          <span class="wvb-icon">⭐</span>
+          <div>
+            <span class="wvb-b">5-Star Rated on Google</span>
+            <span class="wvb-s" style="display:block;">500+ Verified Customers · Nelamangala</span>
+          </div>
+        </div>
+      </div>
+      <div class="why-rating-card">
+        <div class="wrc-stars">★★★★★</div>
+        <div class="wrc-n">5.0</div>
+        <div class="wrc-l">Google Rating</div>
+      </div>
+    </div>
+
+    <div class="why-content rev-r">
+      <div class="sec-tag">Why Choose Us</div>
+      <h2 class="sec-h" style="color:white">The Dali Joso<br><span class="muted">Difference.</span></h2>
+
+      <div class="why-points">
+        <div class="wp"><div class="wp-ico">🚀</div><div><div class="wp-h">1-Hour Response</div><div class="wp-p">Most calls answered within 60 minutes. Doorstep same or next day.</div></div></div>
+        <div class="wp"><div class="wp-ico">💰</div><div><div class="wp-h">Transparent Pricing</div><div class="wp-p">You know the full cost before we start. Zero hidden charges ever.</div></div></div>
+        <div class="wp"><div class="wp-ico">🛡️</div><div><div class="wp-h">Labour Warranty</div><div class="wp-p">All repairs and installations backed by warranty on parts and work.</div></div></div>
+        <div class="wp"><div class="wp-ico">📍</div><div><div class="wp-h">Locally Based</div><div class="wp-p">Based in Nelamangala — your neighbour, not a distant call centre.</div></div></div>
+      </div>
+
+      <div class="why-nums">
+        <div class="wn-box"><div class="wn-n">500+</div><div class="wn-l">Clients</div></div>
+        <div class="wn-box"><div class="wn-n">5★</div><div class="wn-l">Google</div></div>
+        <div class="wn-box"><div class="wn-n">98%</div><div class="wn-l">Repeat</div></div>
+        <div class="wn-box"><div class="wn-n">5+</div><div class="wn-l">Years</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ REVIEWS ════════════════ -->
+<section id="reviews">
+  <div class="reviews-top rev">
+    <div class="sec-tag" style="margin:0 auto 16px">Customer Reviews</div>
+    <h2 class="sec-h">What Bangalore Says About<br><span class="accent">Dali Joso Infotech.</span></h2>
+    <p class="sec-p">Real reviews from real customers across Nelamangala &amp; Bangalore.</p>
+  </div>
+  <div class="rv-grid">
+    <div class="rv-card rv-feat rev">
+      <div class="rv-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="rv-txt">"Solomon installed 8 cameras across my entire showroom and warehouse in under 4 hours. Remote mobile viewing works perfectly — I can check my business from anywhere. Pricing was completely transparent, no hidden costs. This is the only CCTV company I'll ever call in Nelamangala."</p>
+      <div class="rv-author">
+        <div class="rv-av" style="background:linear-gradient(135deg,#6d28d9,#a78bfa)">R</div>
+        <div><div class="rv-name">Rajesh Kumar</div><div class="rv-loc">Nelamangala · Showroom Owner</div></div>
+      </div>
+    </div>
+    <div class="rv-card rev" style="transition-delay:.07s">
+      <div class="rv-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="rv-txt">"My laptop died Monday before an exam. They came within 2 hours, diagnosed a dead hard drive, recovered all my data by evening. Life-saver. Will always call Dali Joso for laptop issues."</p>
+      <div class="rv-author">
+        <div class="rv-av" style="background:linear-gradient(135deg,#0369a1,#38bdf8)">P</div>
+        <div><div class="rv-name">Priya Nair</div><div class="rv-loc">Bangalore · Student</div></div>
+      </div>
+    </div>
+    <div class="rv-card rev" style="transition-delay:.04s">
+      <div class="rv-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="rv-txt">"Signed an AMC with Dali Joso for our office. Regular visits keep systems running. Issues get resolved before they become real problems. Highly recommended for businesses."</p>
+      <div class="rv-author">
+        <div class="rv-av" style="background:linear-gradient(135deg,#92400e,#d97706)">A</div>
+        <div><div class="rv-name">Arun Shetty</div><div class="rv-loc">Nelamangala · Office Manager</div></div>
+      </div>
+    </div>
+    <div class="rv-card rev" style="transition-delay:.1s">
+      <div class="rv-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="rv-txt">"Set up complete Wi-Fi for 15 staff in my new office. Fast and stable. Solomon explained everything clearly and price was better than any other quote I received."</p>
+      <div class="rv-author">
+        <div class="rv-av" style="background:linear-gradient(135deg,#065f46,#34d399)">M</div>
+        <div><div class="rv-name">Mohammed Farhan</div><div class="rv-loc">Tumkur Road · Business Owner</div></div>
+      </div>
+    </div>
+    <div class="rv-card rev" style="transition-delay:.14s">
+      <div class="rv-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="rv-txt">"Bought a refurbished laptop — came fully configured, clean, works like new. Saved ₹15,000 vs buying new. Will buy my next laptop here for sure."</p>
+      <div class="rv-author">
+        <div class="rv-av" style="background:linear-gradient(135deg,#6d28d9,#8b5cf6)">S</div>
+        <div><div class="rv-name">Suresh Babu</div><div class="rv-loc">Doddaballapur · Freelancer</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ ABOUT ════════════════ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-col rev-l">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=75" alt="IT Professional" loading="lazy">
+      </div>
+      <div class="about-tag-card"><div class="atc-name">Since 2019</div><div class="atc-role">Trusted in Nelamangala</div></div>
+      <div class="about-float"><div class="af-ico">🏆</div><div class="af-n">500+</div><div class="af-l">Happy Customers</div></div>
+    </div>
+    <div class="rev-r">
+      <div class="sec-tag">About Us</div>
+      <h2 class="sec-h">Dali Joso Infotech —<br><span class="accent">Your IT Partner.</span></h2>
+      <p class="about-txt" style="margin-top:18px">Founded by Solomon with a clear mission: deliver expert, honest and affordable IT services to every home and business in Bangalore. From a one-person operation, we've grown into the most trusted IT partner in Nelamangala.</p>
+      <p class="about-txt">Whether you're a shop owner securing premises with CCTV, a student with a broken laptop, or a growing business needing reliable networking — we treat every job with the same care, speed and integrity.</p>
+      <div class="owner-row">
+        <div class="ow-av">S</div>
+        <div><div class="ow-name">Solomon</div><div class="ow-role">Founder &amp; Lead Technician · CCTV &amp; IT Expert</div></div>
+      </div>
+      <div class="vals-grid">
+        <div class="val"><div class="val-ico">🎯</div><div class="val-txt"><h5>Our Mission</h5><p>Accessible IT services for every Bangalore home &amp; business.</p></div></div>
+        <div class="val"><div class="val-ico">💎</div><div class="val-txt"><h5>Quality Always</h5><p>Every install, every repair — done right, backed by warranty.</p></div></div>
+        <div class="val"><div class="val-ico">❤️</div><div class="val-txt"><h5>Customer First</h5><p>Your satisfaction isn't a target — it's the starting point.</p></div></div>
+        <div class="val"><div class="val-ico">🔒</div><div class="val-txt"><h5>Privacy Respected</h5><p>Your data &amp; privacy always treated with full care.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ BOOKING ════════════════ -->
+<section id="booking">
+  <div class="book-grid">
+    <div class="book-left rev-l">
+      <div class="sec-tag">Book a Service</div>
+      <h2 class="sec-h">Schedule Your<br><span class="accent">Visit Today.</span></h2>
+      <p class="sec-p">Fill the form — we call you back within 1 hour with a free quote and confirm your appointment.</p>
+      <div class="steps">
+        <div class="step"><div class="step-num">01</div><div class="step-txt"><h4>Submit Your Request</h4><p>Fill in your details and describe what you need help with.</p></div></div>
+        <div class="step"><div class="step-num">02</div><div class="step-txt"><h4>We Call &amp; Quote</h4><p>Our team contacts you within 1 hour with a transparent quote.</p></div></div>
+        <div class="step"><div class="step-num">03</div><div class="step-txt"><h4>Technician Arrives</h4><p>Your certified technician arrives at the agreed time, ready to help.</p></div></div>
+      </div>
+    </div>
+    <div class="rev-r">
+      <div class="form-card">
+        <div class="form-header">
+          <h3>Request a Service</h3>
+          <p>Free quote · No hidden charges · Same-day available</p>
+        </div>
+        <div class="form-body">
+          <div class="success-msg" id="successMsg">✅ Booking sent! We'll call you within 1 hour.</div>
+          <div class="fg-2">
+            <div class="fg"><label>Full Name *</label><input type="text" id="fn" placeholder="Your full name" required></div>
+            <div class="fg"><label>Phone Number *</label><input type="tel" id="fp" placeholder="+91 XXXXX XXXXX" required></div>
+          </div>
+          <div class="fg">
+            <label>Service Required *</label>
+            <select id="fs" required>
+              <option value="" disabled selected>Select a service…</option>
+              <option>CCTV Installation</option>
+              <option>Computer Repair</option>
+              <option>Laptop Repair</option>
+              <option>Laptop / Computer Purchase</option>
+              <option>Networking Setup</option>
+              <option>AMC Maintenance Contract</option>
+              <option>Doorstep IT Support</option>
+              <option>Other / Not Sure</option>
+            </select>
+          </div>
+          <div class="fg-2">
+            <div class="fg"><label>Preferred Date</label><input type="date" id="fd"></div>
+            <div class="fg">
+              <label>Preferred Time</label>
+              <select id="ft">
+                <option value="" disabled selected>Select time…</option>
+                <option>9:00 AM – 11:00 AM</option>
+                <option>11:00 AM – 1:00 PM</option>
+                <option>1:00 PM – 3:00 PM</option>
+                <option>3:00 PM – 5:00 PM</option>
+                <option>5:00 PM – 7:00 PM</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg"><label>Describe Your Issue</label><textarea id="fm" placeholder="E.g. 'Laptop not turning on', 'Need 4 CCTV cameras', 'Office Wi-Fi slow'…"></textarea></div>
+          <button class="btn-call form-submit" onclick="submitForm()">📅 Submit Booking Request</button>
+          <p class="form-note">We'll call back in 1 hour · Free consultation · No spam</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ CONTACT ════════════════ -->
+<section id="contact">
+  <div style="margin-bottom:52px">
+    <div class="sec-tag rev">Get In Touch</div>
+    <h2 class="sec-h rev">Reach Us <span class="accent">Any Time.</span></h2>
+  </div>
+  <div class="contact-grid">
+    <div class="rev-l">
+      <a href="tel:+918105751994" class="ct-card"><div class="ct-ico">📞</div><div><div class="ct-lbl">Call Us</div><div class="ct-val">+91 81057 51994</div><div class="ct-sub">Mon–Sat · 9 AM to 7 PM</div></div></a>
+      <a href="https://wa.me/918105751994" class="ct-card" target="_blank"><div class="ct-ico">💬</div><div><div class="ct-lbl">WhatsApp</div><div class="ct-val">+91 81057 51994</div><div class="ct-sub">Replies within 30 minutes</div></div></a>
+      <div class="ct-card" style="cursor:default"><div class="ct-ico">📍</div><div><div class="ct-lbl">Location</div><div class="ct-val">Nelamangala, Bangalore</div><div class="ct-sub">Karnataka, India — 562123</div></div></div>
+      <div class="hours-box">
+        <h4>🕘 Working Hours</h4>
+        <div class="h-row"><span class="h-day">Monday – Friday</span><span class="h-time">9:00 AM – 7:00 PM</span></div>
+        <div class="h-row"><span class="h-day">Saturday</span><span class="h-time">9:00 AM – 5:00 PM</span></div>
+        <div class="h-row"><span class="h-day">Sunday</span><span class="h-time">Emergency Calls Only</span></div>
+      </div>
+    </div>
+    <div class="rev-r">
+      <p style="font-size:16px;color:var(--slate4);line-height:1.9;margin-bottom:20px">Have a question, need a free quote, or want to schedule a visit? We respond within 30 minutes during business hours.</p>
+      <p style="font-size:15px;color:var(--slate3);line-height:1.8;margin-bottom:28px">For businesses needing AMC contracts or bulk CCTV installations, we offer free site visits and custom quotes.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px">
+        <a href="tel:+918105751994" class="btn-call">📞 Call Solomon Now</a>
+        <a href="https://wa.me/918105751994?text=Hi%2C%20I%20need%20a%20quote" class="btn-wa" target="_blank">💬 WhatsApp Quote</a>
+      </div>
+      <div class="areas-box">
+        <h4>📍 Service Areas</h4>
+        <p>Nelamangala · Doddaballapur · Tumkur Road · Jalahalli · Yeshwanthpur · Magadi Road · Peenya · Rajajinagar · Malleshwaram · BEL Circle · Hesaraghatta Road</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ FOOTER ════════════════ -->
+<footer>
+  <div class="ft-grid">
+    <div class="ft-about">
+      <a href="#hero" style="display:inline-flex;align-items:center;gap:11px;text-decoration:none;margin-bottom:4px">
+        <div style="width:36px;height:36px;border-radius:10px;background:var(--g-violet);display:flex;align-items:center;justify-content:center;font-family:var(--font);font-size:13px;font-weight:900;color:white;">DJ</div>
+        <strong style="font-family:var(--font);font-size:14px;font-weight:800;color:white">Dali Joso Infotech</strong>
+      </a>
+      <p>Reliable CCTV installation, computer repair &amp; IT services in Nelamangala, Bangalore. Trusted by 500+ customers.</p>
+      <div class="ft-socials">
+        <a href="https://wa.me/918105751994" class="ft-soc" target="_blank">💬</a>
+        <a href="tel:+918105751994" class="ft-soc">📞</a>
+        <a href="#" class="ft-soc">📘</a>
+        <a href="#" class="ft-soc">📸</a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h4>Services</h4>
+      <ul class="ft-links">
+        <li><a href="#services">CCTV Installation</a></li>
+        <li><a href="#services">Computer Repair</a></li>
+        <li><a href="#services">Laptop Sales</a></li>
+        <li><a href="#services">Networking</a></li>
+        <li><a href="#services">AMC Maintenance</a></li>
+        <li><a href="#services">Doorstep Support</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Company</h4>
+      <ul class="ft-links">
+        <li><a href="#why">Why Choose Us</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#booking">Book a Service</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="ft-cta-box">
+        <small>Call Anytime</small>
+        <a href="tel:+918105751994">+91 81057 51994</a>
+      </div>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <p>© 2025 <span>Dali Joso Infotech</span>. All rights reserved · Nelamangala, Bangalore</p>
+    <p>Made with ❤️ for <span>Bangalore</span></p>
+  </div>
+</footer>
+
+<!-- ════════════════ JAVASCRIPT ════════════════ -->
+<script>
+/* ── Navbar scroll ── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('stuck', scrollY > 20), { passive: true });
+
+/* ── Mobile nav ── */
+function toggleMob() {
+  const m = document.getElementById('mobNav');
+  const h = document.getElementById('ham');
+  m.classList.toggle('open');
+  h.classList.toggle('open');
+}
+function closeMob() {
+  document.getElementById('mobNav').classList.remove('open');
+  document.getElementById('ham').classList.remove('open');
+}
+
+/* ── Set min booking date ── */
+const fdEl = document.getElementById('fd');
+if (fdEl) fdEl.min = new Date().toISOString().split('T')[0];
+
+/* ── Booking form → WhatsApp ── */
+function submitForm() {
+  const n = document.getElementById('fn').value.trim();
+  const p = document.getElementById('fp').value.trim();
+  const s = document.getElementById('fs').value;
+  if (!n || !p || !s) { alert('Please fill in your Name, Phone and Service.'); return; }
+  const d = document.getElementById('fd').value || 'Flexible';
+  const t = document.getElementById('ft').value || 'Flexible';
+  const m = document.getElementById('fm').value || 'No additional details.';
+  const msg = encodeURIComponent(
+    `*New Booking – Dali Joso Infotech*\n\n` +
+    `👤 Name: ${n}\n📞 Phone: ${p}\n🔧 Service: ${s}\n📅 Date: ${d}\n⏰ Time: ${t}\n📝 Notes: ${m}`
+  );
+  document.getElementById('successMsg').style.display = 'block';
+  ['fn','fp','fm'].forEach(id => document.getElementById(id).value = '');
+  ['fs','fd','ft'].forEach(id => document.getElementById(id).value = '');
+  setTimeout(() => window.open('https://wa.me/918105751994?text=' + msg, '_blank'), 700);
+}
+
+/* ── Intersection Observer: reveal on scroll ── */
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.rev,.rev-l,.rev-r').forEach(el => revObs.observe(el));
+
+/* ── Lazy video loader ── */
+/* Videos only start loading when card enters viewport (saves mobile data) */
+const videoObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const video = entry.target;
+      // Load the video sources
+      Array.from(video.querySelectorAll ? [] : []).forEach(s => {
+        if (s.dataset.src) { s.src = s.dataset.src; delete s.dataset.src; }
+      });
+      video.load();
+      video.play().catch(() => {});
+      // Mark as loaded once playing
+      video.addEventListener('playing', () => video.classList.add('loaded'), { once: true });
+      // If video loads metadata, show it
+      video.addEventListener('loadeddata', () => video.classList.add('loaded'), { once: true });
+      videoObs.unobserve(video);
+    }
+  });
+}, { threshold: 0.2, rootMargin: '100px' });
+
+document.querySelectorAll('.svc-video-wrap video').forEach(v => {
+  videoObs.observe(v);
+  // Also handle already-loaded videos
+  if (v.readyState >= 2) v.classList.add('loaded');
+});
+
+/* ── Smooth active nav highlight ── */
+const sections = document.querySelectorAll('section[id], div[id]');
+const navAs = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+const scrollSpy = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id;
+      navAs.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + id ? 'var(--v2)' : '';
+      });
+    }
+  });
+}, { rootMargin: '-40% 0px -40% 0px' });
+sections.forEach(s => scrollSpy.observe(s));
+</script>
+
+<!--
+╔══════════════════════════════════════════════════════════════════════╗
+║              📁 HOW TO ADD YOUR LOGO & VIDEOS                       ║
+╠══════════════════════════════════════════════════════════════════════╣
+║  LOGO:                                                               ║
+║  1. Save your logo as "logo.png" in the same folder as this HTML.   ║
+║  2. The navbar already points to src="logo.png" — it will load      ║
+║     automatically. If not found, shows "DJ" text fallback.          ║
+║                                                                      ║
+║  VIDEOS — Create a "videos/" folder next to this HTML, then:        ║
+║  ┌──────────────────┬──────────────────────────────────────────┐    ║
+║  │ File Name        │ Download From                            │    ║
+║  ├──────────────────┼──────────────────────────────────────────┤    ║
+║  │ videos/cctv.mp4  │ pexels.com → search "security camera"   │    ║
+║  │ videos/repair.mp4│ pexels.com → search "laptop repair"     │    ║
+║  │ videos/laptop.mp4│ pexels.com → search "laptop typing"     │    ║
+║  │ videos/network.mp4│ pexels.com → search "network server"   │    ║
+║  │ videos/amc.mp4   │ pexels.com → search "technician office" │    ║
+║  │ videos/doorstep.mp4│ pexels.com → search "it support"      │    ║
+║  └──────────────────┴──────────────────────────────────────────┘    ║
+║                                                                      ║
+║  OTHER FREE VIDEO SOURCES:                                           ║
+║  • https://www.pexels.com/videos/ (FREE, no attribution needed)     ║
+║  • https://pixabay.com/videos/    (FREE, no attribution needed)     ║
+║  • https://coverr.co/             (FREE for commercial use)         ║
+║  • https://www.videvo.net/        (FREE clips available)            ║
+║                                                                      ║
+║  RECOMMENDED VIDEO SETTINGS:                                         ║
+║  • Format:     MP4 (H.264) + WebM (VP9) for best compatibility      ║
+║  • Resolution: 1280×720 (720p) — good quality, small size           ║
+║  • Duration:   5–15 seconds loop                                     ║
+║  • File size:  Under 3MB per video (use HandBrake to compress)       ║
+║  • FPS:        24–30 fps                                             ║
+║  • Audio:      Remove all audio (muted anyway, saves file size)      ║
+║                                                                      ║
+║  COMPRESS VIDEOS FREE:                                               ║
+║  • https://www.handbrake.fr/  (desktop app, best quality)           ║
+║  • https://www.freeconvert.com/video-compressor (online)             ║
+╚══════════════════════════════════════════════════════════════════════╝
+-->
+
+</body>
+</html>
